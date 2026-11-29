@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://dash.joken.jp https://dns.google https://www.githubstatus.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
   <title>Joken System Status | status.joken.jp</title>
   <script>
     try {
@@ -375,7 +377,7 @@
             <div class="service-desc" id="ext-desc-cloudflare">Pages / Workers / D1 / R2 / DNS</div>
           </div>
           <div class="service-right">
-            <a href="https://www.cloudflarestatus.com/" target="_blank" rel="noopener" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://www.cloudflarestatus.com/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
             <span class="pill" id="ext-pill-cloudflare">確認中</span>
           </div>
         </div>
@@ -385,7 +387,7 @@
             <div class="service-desc" id="ext-desc-google_workspace">カレンダー連携 / GAS</div>
           </div>
           <div class="service-right">
-            <a href="https://www.google.com/appsstatus/dashboard/" target="_blank" rel="noopener" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://www.google.com/appsstatus/dashboard/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
             <span class="pill" id="ext-pill-google_workspace">確認中</span>
           </div>
         </div>
@@ -395,7 +397,7 @@
             <div class="service-desc" id="ext-desc-github">コード管理 / Pages / Actions / status</div>
           </div>
           <div class="service-right">
-            <a href="https://www.githubstatus.com/" target="_blank" rel="noopener" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
             <span class="pill" id="ext-pill-github">確認中</span>
           </div>
         </div>
@@ -405,7 +407,7 @@
             <div class="service-desc" id="ext-desc-resend">招待メール送信API</div>
           </div>
           <div class="service-right">
-            <a href="https://resend-status.com/" target="_blank" rel="noopener" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://resend-status.com/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
             <span class="pill" id="ext-pill-resend">確認中</span>
           </div>
         </div>
@@ -642,7 +644,7 @@
         const a = document.createElement('a');
         a.href = href;
         a.target = '_blank';
-        a.rel = 'noopener';
+        a.rel = 'noopener noreferrer';
         a.className = 'btn btn-primary';
         a.textContent = label;
         actionsEl.appendChild(a);
