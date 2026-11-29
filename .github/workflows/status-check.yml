@@ -32,6 +32,13 @@ jobs:
             const fs = require("fs");
             const path = "data/status.json";
             const target = process.env.STATUS_URL || "https://dash.joken.jp/api/health";
+            const ALLOWED_STATUS = new Set(["operational", "degraded", "down", "unknown"]);
+            const sanitizeStatus = (s, fallback = "unknown") => ALLOWED_STATUS.has(s) ? s : fallback;
+            const sanitizeLatency = (n) => (typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 60000) ? Math.round(n) : null;
+            const sanitizeService = (svc, fallbackStatus = "unknown") => ({
+              status: sanitizeStatus(svc?.status, fallbackStatus),
+              latency_ms: sanitizeLatency(svc?.latency_ms)
+            });
 
             (async () => {
               let data = { target, updated_at: null, current: {}, history: [] };
@@ -56,26 +63,29 @@ jobs:
                 const res = await fetch(target, { signal: AbortSignal.timeout(10000) });
                 const latency = Date.now() - start;
                 const body = await res.json().catch(() => null);
-                if (body && body.services) {
-                  body.services.web = {
-                    status: res.ok ? "operational" : "degraded",
-                    latency_ms: latency
-                  };
+                if (body && typeof body === "object" && body.services && typeof body.services === "object") {
                   current = {
-                    status: body.status || (res.ok ? "operational" : "down"),
+                    status: sanitizeStatus(body.status, res.ok ? "operational" : "down"),
                     http_status: res.status,
-                    latency_ms: latency,
-                    services: body.services
+                    latency_ms: sanitizeLatency(latency),
+                    services: {
+                      web: {
+                        status: res.ok ? "operational" : "degraded",
+                        latency_ms: sanitizeLatency(latency)
+                      },
+                      d1: sanitizeService(body.services.d1, "unknown"),
+                      r2: sanitizeService(body.services.r2, "unknown")
+                    }
                   };
                 } else {
                   current.status = res.ok ? "operational" : "down";
                   current.http_status = res.status;
-                  current.latency_ms = latency;
-                  current.services.web = { status: current.status, latency_ms: latency };
+                  current.latency_ms = sanitizeLatency(latency);
+                  current.services.web = { status: current.status, latency_ms: sanitizeLatency(latency) };
                 }
               } catch (err) {
-                current.latency_ms = Date.now() - start;
-                current.error = err.message;
+                current.latency_ms = sanitizeLatency(Date.now() - start);
+                current.error = "connection_failed";
               }
 
               const history = Array.isArray(data.history) ? data.history : [];
@@ -92,7 +102,8 @@ jobs:
                   const j = await r.json();
                   const ind = j?.status?.indicator || "none";
                   const mapped = ind === "none" ? "operational" : (ind === "critical" || ind === "major" ? "down" : "degraded");
-                  return { name, status: mapped, description: j?.status?.description || "", url: pageUrl };
+                  const desc = String(j?.status?.description || "").slice(0, 120);
+                  return { name, status: mapped, description: desc, url: pageUrl };
                 } catch {
                   return { name, status: "unknown", description: "取得失敗", url: pageUrl };
                 }
@@ -147,10 +158,20 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Stage public site artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html _site/index.html
+          [ -f CNAME ] && cp CNAME _site/CNAME || true
+          [ -f robots.txt ] && cp robots.txt _site/robots.txt || true
+          cp data/status.json _site/data/status.json
+          touch _site/.nojekyll
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
