@@ -1,22 +1,22 @@
 {
   "target": "https://dash.joken.jp/api/health",
-  "updated_at": "2026-12-01T10:50:08.310Z",
+  "updated_at": "2026-12-01T11:58:54.581Z",
   "current": {
     "status": "operational",
     "http_status": 200,
-    "latency_ms": 1115,
+    "latency_ms": 763,
     "services": {
       "web": {
         "status": "operational",
-        "latency_ms": 1115
+        "latency_ms": 763
       },
       "d1": {
         "status": "operational",
-        "latency_ms": 213
+        "latency_ms": 197
       },
       "r2": {
         "status": "operational",
-        "latency_ms": 298
+        "latency_ms": 302
       }
     }
   },
@@ -421,6 +421,11 @@
       "checked_at": "2026-12-01T10:50:08.310Z",
       "status": "operational",
       "latency_ms": 1115
+    },
+    {
+      "checked_at": "2026-12-01T11:58:54.581Z",
+      "status": "operational",
+      "latency_ms": 763
     }
   ]
 }
