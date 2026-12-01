@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://dash.joken.jp https://dns.google https://www.githubstatus.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://dash.joken.jp https://dns.google https://www.cloudflarestatus.com https://www.google.com https://www.githubstatus.com https://resend-status.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
   <title>情研部 ダッシュボード 稼働状況 | status.joken.jp</title>
   <script>
     try {
@@ -26,7 +26,6 @@
       --border: #d7d8d9;
       --border-subtle: #edf0f2;
       --border-hover: #8e9094;
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       --text: #1a1a1a;
       --muted: #4d4d4d;
       --ok: #16a34a;
@@ -53,7 +52,6 @@
         --border: #334155;
         --border-subtle: #334155;
         --border-hover: #475569;
-        --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         --text: #f1f5f9;
         --muted: #94a3b8;
         --ok: #34d399;
@@ -80,7 +78,6 @@
       --border: #334155;
       --border-subtle: #334155;
       --border-hover: #475569;
-      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --ok: #34d399;
@@ -115,7 +112,6 @@
       margin: 0 auto;
       padding: 1rem 1.5rem;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
@@ -125,21 +121,12 @@
       margin: 0 auto;
       padding: 1.5rem 1.5rem 3.5rem;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--primary);
       margin: 0;
-    }
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
     }
     .actions {
       display: flex;
@@ -168,15 +155,46 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--btn-hover-bg); border-color: var(--border-hover); }
+    .btn-sm {
+      min-height: 30px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
     .banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.75rem;
-      padding: 1rem 1.5rem;
+      padding: 1.15rem 1.35rem;
       border-radius: 6px;
-      background: var(--unknown-bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       margin-bottom: 1.5rem;
     }
@@ -212,7 +230,6 @@
       border-radius: 6px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      box-shadow: none;
     }
     .card-title {
       font-size: 0.98rem;
@@ -253,6 +270,7 @@
       align-items: center;
       gap: 0.65rem;
       font-size: 0.82rem;
+      flex-shrink: 0;
     }
     .latency {
       color: var(--muted);
@@ -267,11 +285,17 @@
       background: var(--unknown-bg);
       color: var(--unknown);
       border: 1px solid transparent;
+      white-space: nowrap;
     }
     .pill.is-operational { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
     .pill.is-degraded { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
     .pill.is-down { background: var(--down-bg); color: var(--down); border-color: var(--down-border); }
     .pill.is-offline { background: var(--unknown-bg); color: var(--muted); border-color: var(--border); }
+    .guide-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
     .guide-actions {
       margin-top: 0.85rem;
       display: flex;
@@ -291,9 +315,7 @@
 <body>
   <div class="top-bar">
     <div class="top-bar__inner">
-      <div class="brand">
-        <h1 class="brand-title">情研部 ダッシュボード 稼働状況</h1>
-      </div>
+      <h1 class="brand-title">情研部 ダッシュボード 稼働状況</h1>
       <div class="actions">
         <button type="button" id="live-check-btn" class="icon-btn" aria-label="更新" title="更新">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -306,29 +328,28 @@
   </div>
 
   <div class="container">
-
     <div id="overall-banner" class="banner">
       <div class="banner-main">
         <span class="dot"></span>
-        <span id="overall-text">ステータスを読み込み中…</span>
+        <span id="overall-text">確認中…</span>
       </div>
       <div id="overall-meta" class="banner-meta">-</div>
     </div>
 
-    <div id="incident-guide" class="card" style="display:none; border-color: var(--warn-border);">
-      <h2 class="card-title" style="margin-bottom:0.45rem; border-bottom:none; padding-bottom:0;">
+    <section id="incident-guide" class="card" style="display:none;">
+      <h2 class="card-title">
         <span id="incident-guide-title">状況の説明</span>
       </h2>
-      <p id="incident-guide-body" style="margin:0; font-size:0.88rem; color:var(--text);"></p>
+      <p id="incident-guide-body" class="guide-body"></p>
       <div id="incident-guide-actions" class="guide-actions"></div>
-    </div>
+    </section>
 
     <section class="card">
       <h2 class="card-title">
         <span>コンポーネント別ステータス</span>
-        <span id="check-source" class="latency">GitHub Actions 監視</span>
+        <span class="latency">ブラウザ直接確認</span>
       </h2>
-      <div class="service-list" id="service-list">
+      <div class="service-list">
         <div class="service-row">
           <div>
             <div class="service-name">Web / Cloudflare Pages</div>
@@ -365,16 +386,16 @@
     <section class="card">
       <h2 class="card-title">
         <span>外部依存サービス（上流インフラ）</span>
-        <span class="latency">公式ステータス連携</span>
+        <span class="latency">公式ステータス直接確認</span>
       </h2>
-      <div class="service-list" id="external-service-list">
+      <div class="service-list">
         <div class="service-row">
           <div>
             <div class="service-name">Cloudflare</div>
             <div class="service-desc" id="ext-desc-cloudflare">Pages / Workers / D1 / R2 / DNS</div>
           </div>
           <div class="service-right">
-            <a href="https://www.cloudflarestatus.com/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://www.cloudflarestatus.com/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">公式 ↗</a>
             <span class="pill" id="ext-pill-cloudflare">確認中</span>
           </div>
         </div>
@@ -384,17 +405,17 @@
             <div class="service-desc" id="ext-desc-google_workspace">カレンダー連携 / GAS</div>
           </div>
           <div class="service-right">
-            <a href="https://www.google.com/appsstatus/dashboard/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://www.google.com/appsstatus/dashboard/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">公式 ↗</a>
             <span class="pill" id="ext-pill-google_workspace">確認中</span>
           </div>
         </div>
         <div class="service-row">
           <div>
             <div class="service-name">GitHub</div>
-            <div class="service-desc" id="ext-desc-github">コード管理 / Pages / Actions / status</div>
+            <div class="service-desc" id="ext-desc-github">コード管理 / Pages / status</div>
           </div>
           <div class="service-right">
-            <a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">公式 ↗</a>
             <span class="pill" id="ext-pill-github">確認中</span>
           </div>
         </div>
@@ -404,7 +425,7 @@
             <div class="service-desc" id="ext-desc-resend">招待メール送信API</div>
           </div>
           <div class="service-right">
-            <a href="https://resend-status.com/" target="_blank" rel="noopener noreferrer" class="btn" style="min-height: 32px; padding:0.25rem 0.75rem; font-size:0.75rem;">公式 ↗</a>
+            <a href="https://resend-status.com/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">公式 ↗</a>
             <span class="pill" id="ext-pill-resend">確認中</span>
           </div>
         </div>
@@ -412,8 +433,8 @@
     </section>
 
     <footer>
-      <div style="margin-top:0.35rem;">© 2026 静岡県立科学技術高等学校 情報処理研究部</div>
-      <div style="margin-top:0.2rem;">Hosted independently on GitHub Pages · Monitored by GitHub Actions</div>
+      <div>© 2026 静岡県立科学技術高等学校 情報処理研究部</div>
+      <div style="margin-top:0.2rem;">GitHub Pages で独立運用 · ブラウザ直接確認</div>
     </footer>
   </div>
 
@@ -431,8 +452,19 @@
       degraded: '一部システムで障害が発生しています',
       down: 'システムに接続できません',
       offline: 'オフラインです（インターネット未接続）',
-      unknown: '監視データ待機中'
+      unknown: '確認結果を取得できませんでした'
     };
+
+    const EXTERNAL_SERVICES = [
+      { key: 'cloudflare', type: 'statuspage', api: 'https://www.cloudflarestatus.com/api/v2/status.json', url: 'https://www.cloudflarestatus.com/', fallbackDesc: 'Pages / Workers / D1 / R2 / DNS' },
+      { key: 'google_workspace', type: 'google', api: 'https://www.google.com/appsstatus/dashboard/incidents.json', url: 'https://www.google.com/appsstatus/dashboard/', fallbackDesc: 'カレンダー連携 / GAS' },
+      { key: 'github', type: 'statuspage', api: 'https://www.githubstatus.com/api/v2/status.json', url: 'https://www.githubstatus.com/', fallbackDesc: 'コード管理 / Pages / status' },
+      { key: 'resend', type: 'statuspage', api: 'https://resend-status.com/api/v2/status.json', url: 'https://resend-status.com/', fallbackDesc: '招待メール送信API' }
+    ];
+
+    let latestCurrent = null;
+    let latestExternal = {};
+    let checkSeq = 0;
 
     function formatJst(iso) {
       if (!iso) return '-';
@@ -449,12 +481,7 @@
       }
     }
 
-    let latestCurrent = null;
-    let latestExternal = null;
-    let hasLiveResult = false;
-    let checkSeq = 0;
-
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
       const controller = new AbortController();
       const externalSignal = options.signal;
       if (externalSignal) {
@@ -472,32 +499,31 @@
       }
     }
 
-    // クライアント自身のインターネット疎通確認 (AP/DNS応答後にWANが止まっている学内ネットワークも検知)
+    // クライアント自身のインターネット疎通確認 (学内Wi-Fi等でAP/DNS応答後にWANが止まっている場合も検知)
     async function checkClientConnectivity() {
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        return { online: false, staticData: null };
+        return false;
       }
 
       const sharedAbort = new AbortController();
       const ts = Date.now();
-      let staticData = null;
-
-      const runProbe = async (url, validate) => {
-        const res = await fetchWithTimeout(url, { cache: 'no-store', signal: sharedAbort.signal }, 4000);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (!validate(data)) throw new Error('Invalid probe payload');
-        return data;
-      };
-
       const probes = [
-        runProbe(`https://dns.google/resolve?name=joken.jp&type=A&_=${ts}`, (d) => typeof d?.Status === 'number'),
-        runProbe(`https://www.githubstatus.com/api/v2/status.json?_=${ts}`, (d) => Boolean(d?.status && typeof d.status.indicator === 'string')),
-        runProbe(`./data/status.json?ping=${ts}`, (d) => {
-          const ok = Boolean(d && typeof d.current === 'object');
-          if (ok) staticData = d;
-          return ok;
-        })
+        fetchWithTimeout(`https://dns.google/resolve?name=joken.jp&type=A&_=${ts}`, { cache: 'no-store', signal: sharedAbort.signal }, 4000)
+          .then(async (r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const d = await r.json();
+            if (typeof d?.Status !== 'number') throw new Error('Invalid');
+          }),
+        fetchWithTimeout(`https://www.githubstatus.com/api/v2/status.json?_=${ts}`, { cache: 'no-store', signal: sharedAbort.signal }, 4000)
+          .then(async (r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const d = await r.json();
+            if (!d?.status || typeof d.status.indicator !== 'string') throw new Error('Invalid');
+          }),
+        fetchWithTimeout(`./robots.txt?ping=${ts}`, { cache: 'no-store', signal: sharedAbort.signal }, 4000)
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+          })
       ];
 
       return new Promise((resolve) => {
@@ -508,13 +534,13 @@
             if (!settled) {
               settled = true;
               sharedAbort.abort();
-              resolve({ online: true, staticData });
+              resolve(true);
             }
           }).catch(() => {
             remaining -= 1;
             if (!settled && remaining === 0) {
               settled = true;
-              resolve({ online: false, staticData: null });
+              resolve(false);
             }
           });
         });
@@ -522,12 +548,11 @@
     }
 
     function renderOffline() {
-      const checkedAt = new Date().toISOString();
+      latestCurrent = null;
       const banner = document.getElementById('overall-banner');
       applyStatusClass(banner, 'offline');
       document.getElementById('overall-text').textContent = BANNER_LABELS.offline;
-      document.getElementById('overall-meta').textContent = `確認時刻: ${formatJst(checkedAt)}`;
-      document.getElementById('check-source').textContent = 'オフライン（端末側未接続）';
+      document.getElementById('overall-meta').textContent = `確認時刻: ${formatJst(new Date().toISOString())}`;
 
       ['web', 'd1', 'r2'].forEach((key) => {
         const pill = document.getElementById('pill-' + key);
@@ -537,9 +562,9 @@
         if (lat) lat.textContent = '-';
       });
 
-      ['cloudflare', 'google_workspace', 'github', 'resend'].forEach((key) => {
+      EXTERNAL_SERVICES.forEach(({ key }) => {
         const pill = document.getElementById('ext-pill-' + key);
-        if (pill && pill.textContent === '確認中') {
+        if (pill) {
           applyStatusClass(pill, 'offline');
           pill.textContent = STATUS_LABELS.offline;
         }
@@ -553,13 +578,13 @@
         guide.style.display = 'block';
         guide.style.borderColor = 'var(--border-hover)';
         titleEl.textContent = 'お使いの端末がインターネットに接続されていません';
-        bodyEl.textContent = 'クライアントのインターネット接続を確認できなかったため、dash.joken.jp の稼働確認を中止しました。学内Wi-Fi（AP・DNS）に繋がっていても外部ネットワークが止まっている場合もオフライン表示になります。接続の回復後に再確認してください。';
+        bodyEl.textContent = '端末のインターネット接続を確認できなかったため、稼働確認を中止しました。学内Wi-Fi（AP・DNS）に繋がっていても外部ネットワークが止まっている場合もオフライン表示になります。接続の回復後に再確認してください。';
         actionsEl.innerHTML = '';
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'btn btn-primary';
         retryBtn.textContent = '接続を再確認する';
-        retryBtn.addEventListener('click', runLiveCheck);
+        retryBtn.addEventListener('click', runChecks);
         actionsEl.appendChild(retryBtn);
       }
     }
@@ -574,16 +599,16 @@
       const cur = latestCurrent || {};
       const ext = latestExternal || {};
       const svcs = cur.services || {};
-      const cfDown = ext.cloudflare && ext.cloudflare.status && ext.cloudflare.status !== 'operational' && ext.cloudflare.status !== 'unknown';
+      const cfDown = ext.cloudflare?.status && ext.cloudflare.status !== 'operational' && ext.cloudflare.status !== 'unknown';
 
       const issues = [];
       if (svcs.web?.status === 'down' || (cur.status === 'down' && svcs.d1?.status !== 'down' && svcs.r2?.status !== 'down')) {
         issues.push({
           level: 'down',
-          title: cfDown ? 'Cloudflare 側で障害が発生している可能性が高いです' : 'ポータル本体（dash.joken.jp）に接続できません',
+          title: cfDown ? 'Cloudflare 側で障害が発生している可能性が高いです' : 'ダッシュボード本体（dash.joken.jp）に接続できません',
           body: cfDown
-            ? '部活ポータルが利用している Cloudflare インフラ側で障害が検知されています。サイトへのアクセスやログインが利用できない状態です。Cloudflare の復旧までしばらくお待ちください。'
-            : 'Webサーバー（Cloudflare Pages）から応答がありません。Cloudflare 側の障害、またはメンテナンス中の可能性があります。下の「Cloudflare 公式」もあわせてご確認ください。'
+            ? 'ダッシュボードが利用している Cloudflare インフラ側で障害が検知されています。サイトへのアクセスやログインが利用できない状態です。Cloudflare の復旧までしばらくお待ちください。'
+            : 'Webサーバー（Cloudflare Pages）から応答がありません。Cloudflare 側の障害、メンテナンス中、または閲覧中のネットワーク制限の可能性があります。'
         });
       } else if (svcs.d1?.status === 'down' && svcs.r2?.status === 'down') {
         issues.push({
@@ -595,19 +620,19 @@
         issues.push({
           level: 'down',
           title: 'データベース（Cloudflare D1）に接続できません',
-          body: 'ログイン・ナレッジ記事・カレンダー・部員データの読み書きが停止しています。Cloudflare D1 側の障害の可能性が高いです。Cloudflare の復旧までしばらくお待ちください。'
+          body: 'ログイン・記事・カレンダー・部員データの読み書きが停止しています。Cloudflare D1 側の障害の可能性が高いです。復旧までしばらくお待ちください。'
         });
       } else if (svcs.r2?.status === 'down') {
         issues.push({
           level: 'degraded',
           title: '画像ストレージ（Cloudflare R2）で障害が発生しています',
-          body: 'サイトへのログインや文字の閲覧は可能ですが、記事内の画像表示や新しい画像のアップロードができない状態です。Cloudflare の復旧までしばらくお待ちください。'
+          body: 'ログインや文字の閲覧は可能ですが、記事内の画像表示や新しい画像のアップロードができない状態です。復旧までお待ちください。'
         });
       } else if (cfDown) {
         issues.push({
           level: 'degraded',
           title: 'Cloudflare 側で一部障害・遅延が報告されています',
-          body: '現在ポータル自体は応答していますが、Cloudflare 側の障害により一部で読み込みが遅くなったり繋がりにくくなる場合があります。'
+          body: '現在ダッシュボード自体は応答していますが、Cloudflare 側の障害により一部で読み込みが遅くなったり繋がりにくくなる場合があります。'
         });
       }
 
@@ -619,7 +644,7 @@
         extNotes.push('Resend（部員招待メールの送信に影響が出る場合があります）');
       }
       if (ext.github?.status && ext.github.status !== 'operational' && ext.github.status !== 'unknown') {
-        extNotes.push('GitHub（ステータス更新・デプロイに影響が出る場合があります）');
+        extNotes.push('GitHub（ステータスページ配信・バックアップ連携に影響が出る場合があります）');
       }
 
       const actionLinks = [];
@@ -657,13 +682,13 @@
         guide.style.display = 'block';
         guide.style.borderColor = 'var(--warn-border)';
         titleEl.textContent = '一部の外部連携サービスで異常が検知されています';
-        bodyEl.textContent = `ポータル本体は稼働中ですが、以下の外部サービスで障害が発生しています: ${extNotes.join(' / ')}`;
+        bodyEl.textContent = `ダッシュボード本体は稼働中ですが、以下の外部サービスで障害が発生しています: ${extNotes.join(' / ')}`;
       } else {
         guide.style.display = 'none';
       }
     }
 
-    function renderCurrent(current, updatedAt, sourceLabel) {
+    function renderCurrent(current, checkedAt) {
       latestCurrent = current;
       const services = current?.services || {};
       const isCoreDown = services.web?.status === 'down' || services.d1?.status === 'down';
@@ -672,9 +697,8 @@
       const banner = document.getElementById('overall-banner');
       applyStatusClass(banner, status);
       document.getElementById('overall-text').textContent = BANNER_LABELS[status] || BANNER_LABELS.unknown;
-      document.getElementById('overall-meta').textContent = updatedAt ? `最終確認: ${formatJst(updatedAt)}` : '初回チェック待ち';
-      document.getElementById('check-source').textContent = sourceLabel;
-      ['web', 'd1', 'r2'].forEach(key => {
+      document.getElementById('overall-meta').textContent = checkedAt ? `最終確認: ${formatJst(checkedAt)}` : '-';
+      ['web', 'd1', 'r2'].forEach((key) => {
         const svc = services[key] || {};
         const st = svc.status || 'unknown';
         const pill = document.getElementById('pill-' + key);
@@ -686,119 +710,118 @@
       updateIncidentGuide();
     }
 
-    function renderExternal(external) {
-      latestExternal = external || null;
-      if (!external) return;
-      ['cloudflare', 'google_workspace', 'github', 'resend'].forEach(key => {
-        const item = external[key];
-        if (!item) return;
-        const pill = document.getElementById('ext-pill-' + key);
-        const desc = document.getElementById('ext-desc-' + key);
-        if (pill) {
-          applyStatusClass(pill, item.status || 'unknown');
-          pill.textContent = STATUS_LABELS[item.status] || '未確認';
-        }
-        if (desc && item.description) {
-          desc.textContent = item.description;
-        }
-      });
+    function renderExternalItem(key, item) {
+      latestExternal[key] = item;
+      const pill = document.getElementById('ext-pill-' + key);
+      const desc = document.getElementById('ext-desc-' + key);
+      if (pill) {
+        applyStatusClass(pill, item.status || 'unknown');
+        pill.textContent = STATUS_LABELS[item.status] || '未確認';
+      }
+      if (desc && item.description) {
+        desc.textContent = item.description;
+      }
       updateIncidentGuide();
     }
 
-    async function loadStaticStatus(preloadedData = null, seq = checkSeq) {
+    async function checkExternalService(svc, seq) {
+      const ts = Date.now();
       try {
-        let data = preloadedData;
-        if (!data) {
-          const res = await fetchWithTimeout('./data/status.json?t=' + Date.now(), { cache: 'no-store' }, 4500);
-          if (!res.ok) throw new Error('status.json fetch failed');
-          data = await res.json();
-        }
+        const sep = svc.api.includes('?') ? '&' : '?';
+        const res = await fetchWithTimeout(`${svc.api}${sep}_=${ts}`, { cache: 'no-store' }, 6000);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
         if (seq !== checkSeq) return;
-        if (!hasLiveResult && data.current) {
-          renderCurrent(data.current, data.updated_at, 'GitHub Actions 監視');
+
+        if (svc.type === 'google') {
+          const active = Array.isArray(data) ? data.filter((i) => !i.end) : [];
+          renderExternalItem(svc.key, {
+            status: active.length > 0 ? 'degraded' : 'operational',
+            description: active.length > 0 ? `進行中の障害: ${active.length}件` : 'All Systems Operational'
+          });
+        } else {
+          const ind = data?.status?.indicator || 'none';
+          const mapped = ind === 'none' ? 'operational' : ((ind === 'critical' || ind === 'major') ? 'down' : 'degraded');
+          const desc = String(data?.status?.description || '').slice(0, 120) || svc.fallbackDesc;
+          renderExternalItem(svc.key, { status: mapped, description: desc });
         }
-        renderExternal(data.external);
       } catch {
-        // 静的データの取得失敗時は上位の接続チェックでオフライン判定を行う
+        if (seq !== checkSeq) return;
+        renderExternalItem(svc.key, { status: 'unknown', description: svc.fallbackDesc });
       }
     }
 
-    async function runLiveCheck() {
-      const seq = ++checkSeq;
-      hasLiveResult = false;
+    async function checkCoreService(seq) {
+      const start = performance.now();
+      try {
+        const res = await fetchWithTimeout(`https://dash.joken.jp/api/health?_=${Date.now()}`, { cache: 'no-store' }, 6000);
+        const totalMs = Math.round(performance.now() - start);
+        const data = await res.json();
+        if (seq !== checkSeq) return;
+        if (data?.services?.web) {
+          data.services.web.latency_ms = totalMs;
+        }
+        renderCurrent(data, data.checked_at || new Date().toISOString());
+      } catch {
+        const online = await checkClientConnectivity();
+        if (seq !== checkSeq) return;
+        if (!online) {
+          renderOffline();
+          return;
+        }
+        renderCurrent({
+          status: 'down',
+          services: {
+            web: { status: 'down', latency_ms: null },
+            d1: { status: 'unknown', latency_ms: null },
+            r2: { status: 'unknown', latency_ms: null }
+          }
+        }, new Date().toISOString());
+      }
+    }
+
+    function setRefreshButtonLoading(loading) {
       const btn = document.getElementById('live-check-btn');
-      btn.disabled = true;
-      btn.classList.add('is-loading');
-      btn.setAttribute('aria-label', '接続確認中…');
-      btn.title = '接続確認中…';
+      if (!btn) return;
+      btn.disabled = loading;
+      btn.classList.toggle('is-loading', loading);
+      const label = loading ? '更新中…' : '更新';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+
+    async function runChecks() {
+      const seq = ++checkSeq;
+      latestExternal = {};
+      setRefreshButtonLoading(true);
 
       try {
-        const conn = await checkClientConnectivity();
+        const online = await checkClientConnectivity();
         if (seq !== checkSeq) return;
-
-        if (!conn.online) {
+        if (!online) {
           renderOffline();
           return;
         }
 
-        if (!latestExternal) {
-          loadStaticStatus(conn.staticData, seq);
-        }
-
-        btn.setAttribute('aria-label', '更新中…');
-        btn.title = '更新中…';
-        const start = performance.now();
-        try {
-          const res = await fetchWithTimeout('https://dash.joken.jp/api/health', { cache: 'no-store' }, 6000);
-          const totalMs = Math.round(performance.now() - start);
-          const data = await res.json();
-          if (seq !== checkSeq) return;
-          hasLiveResult = true;
-          if (data?.services?.web) {
-            data.services.web.latency_ms = totalMs;
-          }
-          renderCurrent(data, data.checked_at || new Date().toISOString(), 'ブラウザ直接ライブ確認');
-        } catch {
-          const recheck = await checkClientConnectivity();
-          if (seq !== checkSeq) return;
-          if (!recheck.online) {
-            renderOffline();
-            return;
-          }
-          hasLiveResult = true;
-          renderCurrent({
-            status: 'down',
-            services: {
-              web: { status: 'down', latency_ms: null },
-              d1: { status: 'unknown', latency_ms: null },
-              r2: { status: 'unknown', latency_ms: null }
-            }
-          }, new Date().toISOString(), 'ブラウザ直接ライブ確認');
-        }
+        await Promise.all([
+          checkCoreService(seq),
+          ...EXTERNAL_SERVICES.map((svc) => checkExternalService(svc, seq))
+        ]);
       } finally {
         if (seq === checkSeq) {
-          btn.disabled = false;
-          btn.classList.remove('is-loading');
-          btn.setAttribute('aria-label', '更新');
-          btn.title = '更新';
+          setRefreshButtonLoading(false);
         }
       }
     }
 
-    document.getElementById('live-check-btn').addEventListener('click', runLiveCheck);
+    document.getElementById('live-check-btn').addEventListener('click', runChecks);
     window.addEventListener('offline', () => {
       checkSeq += 1;
-      const btn = document.getElementById('live-check-btn');
-      if (btn) {
-        btn.disabled = false;
-        btn.classList.remove('is-loading');
-        btn.setAttribute('aria-label', '更新');
-        btn.title = '更新';
-      }
+      setRefreshButtonLoading(false);
       renderOffline();
     });
-    window.addEventListener('online', runLiveCheck);
-    runLiveCheck();
+    window.addEventListener('online', runChecks);
+    runChecks();
   </script>
 </body>
 </html>
