@@ -753,16 +753,16 @@
 
       const actionLinks = [];
       if (issues.length > 0 || cfDown) {
-        actionLinks.push(['https://www.cloudflarestatus.com/', 'Cloudflare 公式ステータスを確認 ↗']);
+        actionLinks.push(['https://www.cloudflarestatus.com/', '公式 ↗']);
       }
       if (ext.google_workspace?.status && ext.google_workspace.status !== 'operational' && ext.google_workspace.status !== 'unknown') {
-        actionLinks.push(['https://www.google.com/appsstatus/dashboard/', 'Google Workspace 公式ステータスを確認 ↗']);
+        actionLinks.push(['https://www.google.com/appsstatus/dashboard/', '公式 ↗']);
       }
       if (ext.resend?.status && ext.resend.status !== 'operational' && ext.resend.status !== 'unknown') {
-        actionLinks.push(['https://resend-status.com/', 'Resend 公式ステータスを確認 ↗']);
+        actionLinks.push(['https://resend-status.com/', '公式 ↗']);
       }
       if (ext.github?.status && ext.github.status !== 'operational' && ext.github.status !== 'unknown') {
-        actionLinks.push(['https://www.githubstatus.com/', 'GitHub 公式ステータスを確認 ↗']);
+        actionLinks.push(['https://www.githubstatus.com/', '公式 ↗']);
       }
 
       actionsEl.innerHTML = '';
