@@ -442,10 +442,8 @@
       <div class="guide-main">
         <h2 class="guide-title" id="incident-guide-title">状況の説明</h2>
         <p id="incident-guide-body" class="guide-body"></p>
-        <div id="incident-guide-tags" class="guide-tags"></div>
       </div>
       <div class="guide-side">
-        <span id="incident-guide-badge" class="guide-status-badge">一部障害・遅延</span>
         <div id="incident-guide-actions" style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div>
       </div>
     </section>
@@ -699,8 +697,6 @@
       const guide = document.getElementById('incident-guide');
       const titleEl = document.getElementById('incident-guide-title');
       const bodyEl = document.getElementById('incident-guide-body');
-      const tagsEl = document.getElementById('incident-guide-tags');
-      const badgeEl = document.getElementById('incident-guide-badge');
       const actionsEl = document.getElementById('incident-guide-actions');
       if (!guide || !titleEl || !bodyEl || !actionsEl) return;
 
@@ -756,38 +752,17 @@
       }
 
       const actionLinks = [];
-      const affectedTags = [];
-      if (svcs.web?.status === 'down') affectedTags.push('Web / Pages');
-      if (svcs.d1?.status === 'down') affectedTags.push('Database (D1)');
-      if (svcs.r2?.status === 'down') affectedTags.push('Media Storage (R2)');
-      if (cfDown) {
-        affectedTags.push('Cloudflare');
-        actionLinks.push(['https://www.cloudflarestatus.com/', '公式 ↗']);
-      } else if (issues.length > 0) {
-        actionLinks.push(['https://www.cloudflarestatus.com/', 'Cloudflare ↗']);
+      if (issues.length > 0 || cfDown) {
+        actionLinks.push(['https://www.cloudflarestatus.com/', 'Cloudflare 公式ステータスを確認 ↗']);
       }
       if (ext.google_workspace?.status && ext.google_workspace.status !== 'operational' && ext.google_workspace.status !== 'unknown') {
-        affectedTags.push('Google Workspace');
-        actionLinks.push(['https://www.google.com/appsstatus/dashboard/', 'Google Workspace ↗']);
+        actionLinks.push(['https://www.google.com/appsstatus/dashboard/', 'Google Workspace 公式ステータスを確認 ↗']);
       }
       if (ext.resend?.status && ext.resend.status !== 'operational' && ext.resend.status !== 'unknown') {
-        affectedTags.push('Resend');
-        actionLinks.push(['https://resend-status.com/', 'Resend ↗']);
+        actionLinks.push(['https://resend-status.com/', 'Resend 公式ステータスを確認 ↗']);
       }
       if (ext.github?.status && ext.github.status !== 'operational' && ext.github.status !== 'unknown') {
-        affectedTags.push('GitHub');
-        actionLinks.push(['https://www.githubstatus.com/', 'GitHub ↗']);
-      }
-
-      if (tagsEl) {
-        tagsEl.innerHTML = '';
-        affectedTags.forEach((tag) => {
-          const span = document.createElement('span');
-          span.className = 'guide-tag';
-          span.textContent = tag;
-          tagsEl.appendChild(span);
-        });
-        tagsEl.style.display = affectedTags.length > 0 ? 'flex' : 'none';
+        actionLinks.push(['https://www.githubstatus.com/', 'GitHub 公式ステータスを確認 ↗']);
       }
 
       actionsEl.innerHTML = '';
@@ -814,7 +789,6 @@
         }
         guide.style.display = 'flex';
         guide.classList.toggle('is-down', top.level === 'down');
-        if (badgeEl) badgeEl.textContent = top.level === 'down' ? '障害発生' : '一部遅延・障害';
         titleEl.textContent = top.title;
         bodyEl.textContent = top.body + (extNotes.length ? `（※併せて ${extNotes.join(' / ')} でも異常が報告されています）` : '');
       } else if (extNotes.length > 0) {
@@ -823,7 +797,6 @@
         }
         guide.style.display = 'flex';
         guide.classList.remove('is-down');
-        if (badgeEl) badgeEl.textContent = '一部遅延・障害';
         titleEl.textContent = '一部の外部連携サービスで異常が検知されています';
         bodyEl.textContent = `ダッシュボード本体は稼働中ですが、以下の外部サービスで障害が発生しています: ${extNotes.join(' / ')}`;
       } else {
