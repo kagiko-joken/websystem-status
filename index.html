@@ -344,7 +344,7 @@
       <div id="incident-guide-actions" class="guide-actions"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="core-services-card">
       <h2 class="card-title">
         <span>コンポーネント別ステータス</span>
         <span class="latency">ブラウザ直接確認</span>
@@ -383,7 +383,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="external-services-card">
       <h2 class="card-title">
         <span>外部依存サービス（上流インフラ）</span>
         <span class="latency">公式ステータス直接確認</span>
@@ -672,13 +672,25 @@
         actionsEl.appendChild(a);
       });
 
+      const coreCard = document.getElementById('core-services-card');
+      const extCard = document.getElementById('external-services-card');
+      const hasCoreIssue = svcs.web?.status === 'down' || svcs.d1?.status === 'down' || svcs.r2?.status === 'down' || cur.status === 'down';
+
       if (issues.length > 0) {
         const top = issues[0];
+        if (hasCoreIssue && coreCard && coreCard.parentNode) {
+          coreCard.parentNode.insertBefore(guide, coreCard);
+        } else if (extCard && extCard.parentNode) {
+          extCard.parentNode.insertBefore(guide, extCard);
+        }
         guide.style.display = 'block';
         guide.style.borderColor = top.level === 'down' ? 'var(--down-border)' : 'var(--warn-border)';
         titleEl.textContent = top.title;
         bodyEl.textContent = top.body + (extNotes.length ? `（※併せて ${extNotes.join(' / ')} でも異常が報告されています）` : '');
       } else if (extNotes.length > 0) {
+        if (extCard && extCard.parentNode) {
+          extCard.parentNode.insertBefore(guide, extCard);
+        }
         guide.style.display = 'block';
         guide.style.borderColor = 'var(--warn-border)';
         titleEl.textContent = '一部の外部連携サービスで異常が検知されています';
